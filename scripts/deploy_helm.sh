@@ -29,6 +29,8 @@ kubectl rollout status deployment/aws-load-balancer-controller -n kube-system --
 helm upgrade --install roboshop ./helm-roboshop \
   --namespace roboshop --create-namespace \
   --timeout 50m \
+  --set elk.enabled=true \
+  --set monitoring.enabled=true \
   --set ingress.enabled=true \
   --set ingress.hosts[0].host=roboshop.rk1214.in
 

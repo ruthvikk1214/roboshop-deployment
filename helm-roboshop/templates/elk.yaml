@@ -12,6 +12,31 @@ data:
       }
     }
 
+    filter {
+      if [kubernetes][container][name] {
+        mutate {
+          add_field => {
+            "service_name" => "%{[kubernetes][container][name]}"
+            "pod_name" => "%{[kubernetes][pod][name]}"
+            "namespace" => "%{[kubernetes][namespace]}"
+          }
+        }
+      }
+
+      if [message] =~ /^\{/ {
+        json {
+          source => "message"
+          target => "app_log"
+          skip_on_invalid_json => true
+        }
+      }
+
+      grok {
+        match => { "message" => "(?i)%{LOGLEVEL:log_level}" }
+        tag_on_failure => []
+      }
+    }
+
     output {
       elasticsearch {
         hosts => ["http://elasticsearch:9200"]
@@ -274,6 +299,8 @@ spec:
         app: filebeat
     spec:
       serviceAccountName: filebeat
+      tolerations:
+        - operator: Exists
       containers:
         - name: filebeat
           image: "docker.elastic.co/beats/filebeat:{{ .Values.elk.imageTag }}"

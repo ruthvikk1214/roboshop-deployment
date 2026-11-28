@@ -2,6 +2,15 @@
 # Optimized for a 2-node cluster (disables heavy components & cuts RAM usage)
 
 grafana:
+  sidecar:
+    dashboards:
+      enabled: true
+      searchNamespace: ALL
+      label: grafana_dashboard
+      labelValue: "1"
+      folderAnnotation: grafana_folder
+      provider:
+        foldersFromFilesStructure: false
   resources:
     requests:
       cpu: 100m

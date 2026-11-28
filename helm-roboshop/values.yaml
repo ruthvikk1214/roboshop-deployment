@@ -293,7 +293,7 @@ autoscaling:
 # =============================================================================
 
 monitoring:
-  enabled: false
+  enabled: true
   prometheus:
     scrapeInterval: 30s
     retention: 7d
@@ -338,7 +338,7 @@ elk:
     resources:
       requests:
         cpu: 50m
-        memory: 64Mi
-      limits:
-        cpu: 100m
         memory: 128Mi
+      limits:
+        cpu: 200m
+        memory: 256Mi
