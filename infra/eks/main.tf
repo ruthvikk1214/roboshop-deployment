@@ -78,14 +78,14 @@ module "eks" {
   }
 
   # -------------------------------------------------------------
-  # Node group – 3 Spot instances with root EBS on AL2023
+  # Node group – 3 Spot instances with root EBS on AL2
   # -------------------------------------------------------------
   eks_managed_node_groups = {
     spot = {
-      desired_size   = 2
-      max_size       = 2
-      min_size       = 1
-      instance_types = ["t3.medium"]
+      desired_size   = 3
+      max_size       = 3
+      min_size       = 2
+      instance_types = ["t3.large", "t3a.large"]
       capacity_type  = "SPOT"
       subnet_ids     = var.private_subnet_ids
       
