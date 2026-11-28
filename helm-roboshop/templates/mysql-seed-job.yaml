@@ -8,7 +8,7 @@ metadata:
     "helm.sh/hook-delete-policy": before-hook-creation
     "helm.sh/hook-weight": "10"
 spec:
-  activeDeadlineSeconds: 1800
+  activeDeadlineSeconds: 2700
   backoffLimit: 3
   template:
     metadata:
@@ -36,11 +36,11 @@ spec:
           echo "Waiting for MySQL to accept authenticated queries..."
           echo "(MySQL runs init scripts on first boot — this can take 10-20 min)"
           RETRIES=0
-          MAX_RETRIES=180
+          MAX_RETRIES=360
           until mysql --protocol=tcp -h mysql -uroot -e "SELECT 1" >/dev/null 2>&1; do
             RETRIES=$((RETRIES + 1))
             if [ "$RETRIES" -ge "$MAX_RETRIES" ]; then
-              echo "ERROR: MySQL did not become ready after $MAX_RETRIES attempts (15 min). Exiting."
+              echo "ERROR: MySQL did not become ready after $MAX_RETRIES attempts (30 min). Exiting."
               echo "--- Debugging: attempting direct connection to get error ---"
               mysql --protocol=tcp -h mysql -uroot -e "SELECT 1" 2>&1 || true
               exit 1
