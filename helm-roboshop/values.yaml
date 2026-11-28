@@ -308,24 +308,24 @@ elk:
   enabled: false
   imageTag: "8.17.3"
   elasticsearch:
-    javaOpts: "-Xms256m -Xmx256m"
+    javaOpts: "-Xms512m -Xmx512m"
     storageSize: 2Gi
     storageClass: "gp3"
     resources:
       requests:
-        cpu: 150m
-        memory: 512Mi
+        cpu: 200m
+        memory: 768Mi
       limits:
         cpu: 500m
-        memory: 768Mi
+        memory: 1280Mi
   kibana:
     resources:
       requests:
-        cpu: 100m
-        memory: 256Mi
-      limits:
-        cpu: 300m
+        cpu: 200m
         memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1536Mi
   logstash:
     resources:
       requests:
