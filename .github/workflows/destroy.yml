@@ -93,6 +93,12 @@ jobs:
             aws elbv2 delete-target-group --target-group-arn "$TG_ARN" --region ${{ env.AWS_REGION }} || true
           done
 
+          # Keep the controller running until all ingress finalizers have cleared.
+          if ! kubectl delete namespace roboshop --ignore-not-found --timeout=5m; then
+            kubectl describe namespace roboshop
+            exit 1
+          fi
+
           # 6. Uninstall AWS Load Balancer Controller and remove webhooks
           echo "Uninstalling AWS Load Balancer Controller..."
           helm uninstall aws-load-balancer-controller -n kube-system || true
@@ -102,10 +108,6 @@ jobs:
           # 7. Wait for EBS Volumes to physically detach
           echo "Giving AWS 45 seconds to detach EBS volumes from the nodes..."
           sleep 45
-
-          # 8. Clean up roboshop namespace
-          kubectl delete namespace roboshop --ignore-not-found || true
-        continue-on-error: true
 
       - name: Terraform Init
         run: terraform init
